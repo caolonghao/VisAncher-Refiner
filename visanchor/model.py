@@ -20,9 +20,9 @@ def resenc_m(deep_supervision=False):
         n_conv_per_stage_decoder=[1] * 7,
         conv_bias=True,
         norm_op=nn.InstanceNorm2d,
-        norm_op_kwargs=dict(eps=1e-5, affine=True),
+        norm_op_kwargs={"eps": 1e-5, "affine": True},
         nonlin=nn.LeakyReLU,
-        nonlin_kwargs=dict(inplace=True),
+        nonlin_kwargs={"inplace": True},
         deep_supervision=deep_supervision,
     )
     model.apply(model.initialize)
